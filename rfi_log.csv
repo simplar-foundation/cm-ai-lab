@@ -231,7 +231,7 @@ RFI-229,2026-09-28,Fire Protection,Fire riser room clearance,Sentinel Fire Prote
 RFI-230,2026-09-29,Architectural,Door hardware set for Door 225B,Vantage Glass & Glazing,High,Architect,2026-10-02,2026-10-02,Closed,Yes,7
 RFI-231,2026-09-30,Architectural,Casework elevation clarification in Exam 238,General Contractor (self-perform),Low,Architect,2026-10-10,2026-10-14,Closed,No,0
 RFI-232,2026-10-02,Mechanical,Exhaust fan EF-6 location,Summit Mechanical,Medium,MEP Engineer,2026-10-09,2026-10-15,Closed,No,0
-RFI-233,2026-10-02,Electrical,Receptacle heights in Exam 118,BrightLine Electric,Medium,MEP Engineer,2026-10-09,,Open,TBD,0
+RFI-233,2026-10-02,Electrical,Receptacle heights in Exam 118,BrightLine Electric,Medium,MEP Engineer,2026-10-09,2026-11-05,Closed,No,0
 RFI-234,2026-10-05,Mechanical,Condensate drain routing at Level 2,Summit Mechanical,Medium,MEP Engineer,2026-10-12,2026-10-10,Closed,No,0
 RFI-235,2026-10-05,Architectural,Window sill height in Room 435,Vantage Glass & Glazing,Medium,Architect,2026-10-12,2026-10-12,Closed,No,0
 RFI-236,2026-10-05,Electrical,Panel 6L location conflict with door swing,BrightLine Electric,Medium,MEP Engineer,2026-10-12,2026-10-10,Closed,No,0
@@ -241,11 +241,19 @@ RFI-239,2026-10-08,Architectural,Wall type at corridor near Room 427,Keystone Dr
 RFI-240,2026-10-09,Architectural,Exterior panel joint layout at Level 3,General Contractor (self-perform),Low,Architect,2026-10-19,2026-10-13,Closed,Yes,2
 RFI-241,2026-10-12,Mechanical,RTU-7 curb dimension mismatch,Summit Mechanical,High,MEP Engineer,2026-10-15,2026-10-15,Closed,No,0
 RFI-242,2026-10-14,Architectural,Wall type at corridor near Room 119,Keystone Drywall & Framing,Medium,Architect,2026-10-21,2026-10-16,Closed,No,0
-RFI-243,2026-10-19,Electrical,Receptacle heights in Exam 104,BrightLine Electric,Low,MEP Engineer,2026-10-29,,Open,Yes,0
+RFI-243,2026-10-19,Electrical,Receptacle heights in Exam 104,BrightLine Electric,Low,MEP Engineer,2026-10-29,2026-11-06,Closed,Yes,3
 RFI-244,2026-10-19,Architectural,Window sill height in Room 312,Vantage Glass & Glazing,High,Architect,2026-10-22,2026-10-22,Closed,Yes,7
-RFI-245,2026-10-23,Fire Protection,Sprinkler head spacing at soffit near Room 409,Sentinel Fire Protection,Medium,MEP Engineer,2026-10-30,,Open,TBD,0
-RFI-246,2026-10-26,Plumbing,Medical gas outlet count in Exam 405,ClearFlow Plumbing,Medium,MEP Engineer,2026-11-02,,Open,TBD,0
+RFI-245,2026-10-23,Fire Protection,Sprinkler head spacing at soffit near Room 409,Sentinel Fire Protection,Medium,MEP Engineer,2026-10-30,2026-11-03,Closed,No,0
+RFI-246,2026-10-26,Plumbing,Medical gas outlet count in Exam 405,ClearFlow Plumbing,Medium,MEP Engineer,2026-11-02,2026-11-04,Closed,Yes,2
 RFI-247,2026-10-26,Architectural,Door hardware set for Door 428A,Keystone Drywall & Framing,Medium,Architect,2026-11-02,2026-10-30,Closed,No,0
-RFI-248,2026-10-26,Architectural,Window sill height in Room 334,Vantage Glass & Glazing,High,Architect,2026-10-29,,Open,TBD,0
-RFI-249,2026-10-28,Fire Protection,Sprinkler main routing conflict at Level 4,Sentinel Fire Protection,Medium,MEP Engineer,2026-11-04,,Open,TBD,0
+RFI-248,2026-10-26,Architectural,Window sill height in Room 334,Vantage Glass & Glazing,High,Architect,2026-10-29,2026-11-02,Closed,No,0
+RFI-249,2026-10-28,Fire Protection,Sprinkler main routing conflict at Level 4,Sentinel Fire Protection,Medium,MEP Engineer,2026-11-04,2026-11-05,Closed,No,0
 RFI-250,2026-10-28,Mechanical,Condensate drain routing at Level 4,Summit Mechanical,Medium,MEP Engineer,2026-11-04,,Open,No,0
+RFI-251,2026-11-02,Architectural,Finish schedule missing for Room 312,Desert Finish Interiors,High,Architect,2026-11-05,2026-11-04,Closed,No,0
+RFI-252,2026-11-02,Mechanical,Diffuser layout conflict with lights in Room 118,Summit Mechanical,Medium,MEP Engineer,2026-11-09,,Open,TBD,0
+RFI-253,2026-11-03,Architectural,Door hardware set for Door 304B,Desert Finish Interiors,Medium,Architect,2026-11-10,2026-11-06,Closed,No,0
+RFI-254,2026-11-03,Electrical,Receptacle heights in Exam 221,BrightLine Electric,Low,MEP Engineer,2026-11-13,,Open,TBD,0
+RFI-255,2026-11-04,Architectural,Casework elevation clarification in Exam 207,Desert Finish Interiors,Medium,Architect,2026-11-11,,Open,TBD,0
+RFI-256,2026-11-05,Plumbing,Sink rough-in height in Room 109,ClearFlow Plumbing,High,MEP Engineer,2026-11-08,,Open,TBD,0
+RFI-257,2026-11-05,Electrical,Light fixture type missing in Room 405,BrightLine Electric,Medium,MEP Engineer,2026-11-12,,Open,TBD,0
+RFI-258,2026-11-06,Architectural,Ceiling height conflict in Room 402,Desert Finish Interiors,Medium,Architect,2026-11-13,,Open,TBD,0
