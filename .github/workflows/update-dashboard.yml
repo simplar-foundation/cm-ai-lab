@@ -1,0 +1,80 @@
+# Rebuilds the RFI analysis + dashboard and publishes it with GitHub Pages.
+
+name: Update dashboard
+
+on:
+  # Run automatically when the data or either script changes on main.
+  push:
+    branches: [main]
+    paths:
+      - rfi_log.csv
+      - dashboard.py
+      - rfi_analysis.py
+  # Adds a "Run workflow" button on the Actions tab.
+  workflow_dispatch:
+
+# Permissions the workflow token is allowed to use (everything else is off).
+permissions:
+  contents: write   # lets the bot commit regenerated files back to the repo
+  pages: write      # lets the workflow publish to GitHub Pages
+  id-token: write   # lets the deploy step prove to Pages that it is legitimate
+
+# If two runs overlap, let the running one finish and keep only the newest waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Job 1: regenerate the files and commit them.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip   # reuse downloaded packages between runs to save time
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Run the RFI analysis
+        run: python rfi_analysis.py
+
+      - name: Build the dashboard
+        run: python dashboard.py
+
+      - name: Commit regenerated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Only stage the files the scripts produce.
+          git add index.html REPORT.md outputs
+          # If nothing changed, skip the commit so the run doesn't fail.
+          if git diff --cached --quiet; then
+            echo "No generated files changed; nothing to commit."
+          else
+            git commit -m "Update dashboard and report (automated)"
+            git push
+          fi
+
+      # Runs after the commit so the published site includes the fresh files.
+      - name: Package the site for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .   # the whole repository; index.html at the top becomes the home page
+
+  # Job 2: publish the packaged site.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
