@@ -1,14 +1,12 @@
 rfi_id,date_submitted,discipline,subject,priority,assigned_to,date_required,days_past_due
-RFI-079,2026-03-23,Electrical,Light fixture type missing in Room 213,Low,MEP Engineer,2026-04-02,211
-RFI-093,2026-04-13,Mechanical,RTU-2 curb dimension mismatch,Low,MEP Engineer,2026-04-23,190
-RFI-124,2026-05-13,Fire Protection,Fire riser room clearance,Medium,MEP Engineer,2026-05-20,163
-RFI-122,2026-05-12,Mechanical,Smoke damper access at corridor Level 2,Low,MEP Engineer,2026-05-22,161
-RFI-139,2026-05-27,Mechanical,VAV box access clearance in Room 425,Medium,MEP Engineer,2026-06-03,149
-RFI-145,2026-06-04,Mechanical,Condensate drain routing at Level 2,Medium,MEP Engineer,2026-06-11,141
-RFI-155,2026-06-15,Mechanical,Exhaust fan EF-1 location,Medium,MEP Engineer,2026-06-22,130
-RFI-158,2026-06-22,Plumbing,Sink rough-in height in Room 336,Low,MEP Engineer,2026-07-02,120
-RFI-176,2026-07-15,Mechanical,RTU-12 curb dimension mismatch,Medium,MEP Engineer,2026-07-22,100
-RFI-224,2026-09-17,Electrical,Receptacle heights in Exam 312,Medium,MEP Engineer,2026-09-24,36
-RFI-233,2026-10-02,Electrical,Receptacle heights in Exam 118,Medium,MEP Engineer,2026-10-09,21
-RFI-243,2026-10-19,Electrical,Receptacle heights in Exam 104,Low,MEP Engineer,2026-10-29,1
-RFI-248,2026-10-26,Architectural,Window sill height in Room 334,High,Architect,2026-10-29,1
+RFI-079,2026-03-23,Electrical,Light fixture type missing in Room 213,Low,MEP Engineer,2026-04-02,218
+RFI-093,2026-04-13,Mechanical,RTU-2 curb dimension mismatch,Low,MEP Engineer,2026-04-23,197
+RFI-124,2026-05-13,Fire Protection,Fire riser room clearance,Medium,MEP Engineer,2026-05-20,170
+RFI-122,2026-05-12,Mechanical,Smoke damper access at corridor Level 2,Low,MEP Engineer,2026-05-22,168
+RFI-139,2026-05-27,Mechanical,VAV box access clearance in Room 425,Medium,MEP Engineer,2026-06-03,156
+RFI-145,2026-06-04,Mechanical,Condensate drain routing at Level 2,Medium,MEP Engineer,2026-06-11,148
+RFI-155,2026-06-15,Mechanical,Exhaust fan EF-1 location,Medium,MEP Engineer,2026-06-22,137
+RFI-158,2026-06-22,Plumbing,Sink rough-in height in Room 336,Low,MEP Engineer,2026-07-02,127
+RFI-176,2026-07-15,Mechanical,RTU-12 curb dimension mismatch,Medium,MEP Engineer,2026-07-22,107
+RFI-224,2026-09-17,Electrical,Receptacle heights in Exam 312,Medium,MEP Engineer,2026-09-24,43
+RFI-250,2026-10-28,Mechanical,Condensate drain routing at Level 4,Medium,MEP Engineer,2026-11-04,2
