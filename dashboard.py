@@ -3,7 +3,8 @@
 What this script does:
   1. Reads rfi_log.csv (read-only) and works out every number shown on the dashboard
   2. Draws a 1920 x 1080 one-page dashboard (KPI cards, two charts, oldest-open table)
-  3. Saves it to outputs/rfi_dashboard.png
+  3. Saves it as outputs/rfi_dashboard.png AND as index.html (a self-contained web page
+     that matches the design, with the IBM Plex fonts from fonts/ embedded in the file)
 
 Run it with:  python dashboard.py
 
@@ -11,7 +12,8 @@ Judgment calls (same as rfi_analysis.py):
   - CALENDAR days, not working days.
   - Void RFIs are excluded from every figure (withdrawn or duplicates).
   - Past due = still Open and date_required is BEFORE the export date (due today is not late).
-  - "As of" date is the data export date, 2026-10-30, not today's date.
+  - "As of" date is the LATEST date in the log (newest date_submitted or date_answered), not
+    today's date, so the dashboard works for every new export of rfi_log.csv.
 """
 
 import textwrap
@@ -26,10 +28,6 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Settings
 # ---------------------------------------------------------------------------
-EXPORT_DATE = pd.Timestamp("2026-10-30")      # README: use this, NOT today's date
-WEEK_START = EXPORT_DATE - pd.Timedelta(days=6)   # "this week" = Oct 24 to Oct 30 (7 days)
-LAST_WEEK_END = WEEK_START - pd.Timedelta(days=1)  # Oct 23, used to compare open counts
-
 ROOT = Path(__file__).parent
 OUT = ROOT / "outputs"
 OUT.mkdir(exist_ok=True)
@@ -55,6 +53,11 @@ rfi = pd.read_csv(
     ROOT / "rfi_log.csv",
     parse_dates=["date_submitted", "date_required", "date_answered"],
 )
+# "As of" date = the latest date in the log (not today's date), so new exports just work.
+EXPORT_DATE = max(rfi["date_submitted"].max(), rfi["date_answered"].max())
+WEEK_START = EXPORT_DATE - pd.Timedelta(days=6)     # "this week" = the 7 days ending on the as-of date
+LAST_WEEK_END = WEEK_START - pd.Timedelta(days=1)   # the day before, used to compare open counts
+
 real = rfi[rfi["status"] != "Void"].copy()   # drop Void RFIs everywhere
 n_void = (rfi["status"] == "Void").sum()
 
@@ -77,13 +80,15 @@ prio_text = " · ".join(f"{prio.get(p, 0)} {p}" for p in ["High", "Medium", "Low
 n_past = int(open_rfis["past_due"].sum())
 n_100 = int((open_rfis["days_late"] >= 100).sum())
 
-# KPI card 3: this week. Open count last week = RFIs submitted by Oct 23 and not yet answered then.
+# KPI card 3: this week. Open count last week = RFIs submitted by the day before this week and not yet answered then.
 new_week = int(real["date_submitted"].between(WEEK_START, EXPORT_DATE).sum())
 answered_week = int(real["date_answered"].between(WEEK_START, EXPORT_DATE).sum())
 open_last_week = int(
     ((real["date_submitted"] <= LAST_WEEK_END)
      & (real["date_answered"].isna() | (real["date_answered"] > LAST_WEEK_END))).sum()
 )
+week_label = (f"{WEEK_START:%b} {WEEK_START.day}–{EXPORT_DATE.day}" if WEEK_START.month == EXPORT_DATE.month
+              else f"{WEEK_START:%b} {WEEK_START.day} – {EXPORT_DATE:%b} {EXPORT_DATE.day}")
 delta = n_open - open_last_week
 delta_text = (f"Open count up {delta} from last week" if delta > 0
               else f"Open count down {-delta} from last week" if delta < 0
@@ -210,7 +215,7 @@ text(kpi_x(1) + 24, CARD_Y + 150, f"{n_100} are 100+ days late", 19, "bold", "#7
 
 # 3. This week
 box(kpi_x(2), CARD_Y, CARD_W, CARD_H)
-kpi_label(2, f"This week · {WEEK_START:%b} {WEEK_START.day}–{EXPORT_DATE.day}")
+kpi_label(2, f"This week · {week_label}")
 flow(kpi_x(2) + 24, CARD_Y + 118, [
     (str(new_week), 72, "bold", INK, 10),
     ("new", 26, "bold", "#374151", 18),
@@ -367,7 +372,185 @@ fig.savefig(OUT / "rfi_dashboard.png", dpi=100, facecolor=BG)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
-# Step 9: Print the key numbers so you can check them
+# Step 9: Build index.html (a self-contained web page version of the dashboard)
+# ---------------------------------------------------------------------------
+# "Self-contained" = one file with no links to other files: the IBM Plex fonts (saved in
+# the fonts/ folder) are converted to text (base64) and embedded right inside the page.
+import base64
+from html import escape
+
+
+def font_face(family, weight, filename):
+    """CSS rule that loads one font from the base64 text embedded in the page."""
+    data = base64.b64encode((ROOT / "fonts" / filename).read_bytes()).decode()
+    return (f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:normal;"
+            f"src:url(data:font/woff;base64,{data}) format('woff')}}")
+
+
+FONT_CSS = "\n".join([
+    font_face("IBM Plex Sans", 400, "IBMPlexSans-400.woff"),
+    font_face("IBM Plex Sans", 500, "IBMPlexSans-500.woff"),
+    font_face("IBM Plex Sans", 600, "IBMPlexSans-600.woff"),
+    font_face("IBM Plex Sans", 700, "IBMPlexSans-700.woff"),
+    font_face("IBM Plex Mono", 500, "IBMPlexMono-500.woff"),
+    font_face("IBM Plex Mono", 600, "IBMPlexMono-600.woff"),
+])
+
+e = escape  # make sure any text from the CSV is safe to put in HTML
+date_long = f"{EXPORT_DATE:%a, %b} {EXPORT_DATE.day}, {EXPORT_DATE.year}"
+date_short = f"{EXPORT_DATE:%b} {EXPORT_DATE.day}, {EXPORT_DATE.year}"
+card = "background:#FFFFFF;border:1px solid #DDE2E8;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:6px"
+k_label = "font-size:19px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:0.05em"
+k_big = "font-size:72px;font-weight:700;line-height:1"
+k_unit = "font-size:26px;font-weight:600;color:#374151"
+k_sub = "font-size:19px;color:#374151"
+
+# Chart 1 rows (bar width = share of a 12-day full bar, same as the PNG)
+disc_rows = "\n".join(
+    f'''<div class="drow"><div style="font-weight:500">{e(name)}</div>
+<div class="track"><div style="height:22px;border-radius:4px;width:{r["avg"] / scale_max * 100:.1f}%;background:{ACCENT if r["avg"] > overall_avg else MUTED_BAR}"></div>
+<div style="position:absolute;top:-5px;bottom:-5px;left:{overall_avg / scale_max * 100:.1f}%;border-left:2px dashed #111827"></div></div>
+<div style="font-weight:700;text-align:right">{r["avg"]:.1f}</div>
+<div style="color:#4B5563;text-align:right;font-size:18px">{r["late"]:.0%}</div></div>'''
+    for name, r in disc.iterrows()
+)
+
+# Chart 2 rows: past due (orange) then not yet due (light blue), scaled to the biggest holder
+def seg(n, bg, fg, extra=""):
+    pct = n / max_total * 100
+    return (f'<div style="width:{pct:.2f}%;min-width:34px;background:{bg};color:{fg};font-weight:700;font-size:18px;'
+            f'display:flex;align-items:center;padding-left:10px;box-sizing:border-box">{n}</div>')
+
+
+holder_rows = "\n".join(
+    f'''<div style="font-weight:600">{e(name)}</div>
+<div style="display:flex;height:34px;border-radius:4px;overflow:hidden">{seg(int(r.past), ALERT, "#FFFFFF") if r.past else ""}{seg(int(r.total - r.past), NOT_DUE, INK) if r.total - r.past else ""}</div>
+<div style="font-weight:700;text-align:right">{int(r.total)} open</div>'''
+    for name, r in holders.iterrows()
+)
+nobody_text = ""
+if nobody:
+    nobody_text = " Nothing open with " + (", ".join(nobody[:-1]) + " or " if len(nobody) > 1 else "") + nobody[-1] + "."
+
+# Table rows
+td = "padding:8px 10px;border-bottom:1px solid #E5E7EB"
+table_rows = "\n".join(
+    f'''<tr><td style="padding:8px 10px 8px 0;border-bottom:1px solid #E5E7EB;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:18px;white-space:nowrap">{e(r["rfi_id"])}</td>
+<td style="{td}"><div style="font-weight:600;line-height:1.2">{e(r["subject"])}</div><div style="font-size:15px;line-height:1.35;color:#4B5563;margin-top:2px">{e(r["discipline"])} · {e(r["submitted_by"])}</div></td>
+<td style="{td};white-space:nowrap">{r["date_required"]:%b} {r["date_required"].day}</td>
+<td style="{td};text-align:right">{r["days_open"]}</td>
+<td style="{td};text-align:right;font-weight:700;color:{ALERT}">{max(r["days_late"], 0)}</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #E5E7EB">{e(r["cost_impact"])}</td></tr>'''
+    for _, r in oldest.iterrows()
+)
+th = "padding:8px 10px;border-bottom:2px solid #111827;font-weight:600"
+
+page = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Weekly RFI Dashboard</title>
+<style>
+{FONT_CSS}
+body{{margin:0;background:{BG}}}
+.drow{{display:grid;grid-template-columns:170px minmax(0,1fr) 64px 64px;align-items:center;gap:12px;font-size:20px}}
+.track{{height:22px;background:{TRACK};border-radius:4px;position:relative}}
+h1,h2{{margin:0}}
+</style>
+</head>
+<body>
+<div id="dash" style="width:1920px;height:1080px;box-sizing:border-box;padding:44px 48px 36px;background:{BG};font-family:'IBM Plex Sans',system-ui,sans-serif;color:#111827;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:24px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111827;padding-bottom:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:20px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{ACCENT}">4-Story Medical Office Building</div>
+<h1 style="font-size:44px;font-weight:700;line-height:1.1">RFI Status — Weekly OAC Meeting</h1>
+</div>
+<div style="text-align:right;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;color:#4B5563;text-transform:uppercase;letter-spacing:0.06em;font-weight:600">Data as of</div>
+<div style="font-size:30px;font-weight:700">{date_long}</div>
+</div>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px">
+<div style="{card}"><div style="{k_label}">Open RFIs</div><div style="{k_big}">{n_open}</div><div style="{k_sub}">{e(prio_text)}</div></div>
+<div style="background:{ALERT_BG};border:2px solid {ALERT};border-radius:10px;padding:19px 23px;display:flex;flex-direction:column;gap:6px">
+<div style="{k_label};color:{ALERT_DARK}">Past due</div>
+<div style="display:flex;align-items:baseline;gap:12px"><span style="{k_big};color:{ALERT}">{n_past}</span><span style="font-size:26px;font-weight:600;color:{ALERT_DARK}">{n_past / n_open:.0%} of open</span></div>
+<div style="font-size:19px;color:#7C2D12;font-weight:500">{n_100} are 100+ days late</div></div>
+<div style="{card}"><div style="{k_label}">This week · {week_label}</div>
+<div style="display:flex;align-items:baseline;gap:20px"><span style="{k_big}">{new_week}</span><span style="{k_unit}">new</span><span style="{k_big};color:#6B7280">{answered_week}</span><span style="{k_unit}">answered</span></div>
+<div style="{k_sub}">{e(delta_text)}</div></div>
+<div style="{card}"><div style="{k_label}">Avg days to answer</div>
+<div style="display:flex;align-items:baseline;gap:10px"><span style="{k_big}">{overall_avg:.1f}</span><span style="{k_unit}">days</span></div>
+<div style="{k_sub}">All {len(closed)} closed RFIs, to date</div></div>
+<div style="{card}"><div style="{k_label}">Open w/ cost impact</div>
+<div style="display:flex;align-items:baseline;gap:10px"><span style="{k_big}">{n_cost_yes + n_cost_tbd}</span><span style="{k_unit}">of {n_open}</span></div>
+<div style="{k_sub}">{n_cost_yes} confirmed · {n_cost_tbd} TBD</div></div>
+</section>
+
+<main style="flex:1;min-height:0;display:grid;grid-template-columns:760px minmax(0,1fr);gap:24px">
+<div style="display:flex;flex-direction:column;gap:24px;min-height:0">
+
+<div style="background:#FFFFFF;border:1px solid #DDE2E8;border-radius:10px;padding:18px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:26px;font-weight:700">Avg days to answer by discipline</h2><div style="font-size:17px;color:#4B5563">closed RFIs · % answered late</div></div>
+<div style="display:flex;flex-direction:column;gap:6px;position:relative">
+{disc_rows}
+</div>
+<div style="display:flex;gap:22px;font-size:16px;color:#4B5563;padding-left:182px">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:0;height:16px;border-left:2px dashed #111827"></span>Project avg {overall_avg:.1f} days</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:3px;background:{ACCENT}"></span>Above avg</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:3px;background:{MUTED_BAR}"></span>At or below</span>
+</div>
+</div>
+
+<div style="flex:1;background:#FFFFFF;border:1px solid #DDE2E8;border-radius:10px;padding:18px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:26px;font-weight:700">Who is holding the open RFIs</h2>
+<div style="display:flex;gap:16px;font-size:16px;color:#4B5563">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:3px;background:{ALERT}"></span>Past due</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:3px;background:{NOT_DUE}"></span>Not yet due</span></div></div>
+<div style="display:grid;grid-template-columns:170px minmax(0,1fr) 150px;align-items:center;gap:12px;font-size:20px">
+{holder_rows}
+</div>
+<div style="margin-top:auto;background:{BG};border-radius:8px;padding:12px 16px;font-size:18px;color:#374151;line-height:1.45"><strong style="color:#111827">MEP open by trade:</strong> {e(mep_note)}.{e(nobody_text)}</div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #DDE2E8;border-radius:10px;padding:18px 24px;display:flex;flex-direction:column;gap:8px;min-height:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:26px;font-weight:700">Oldest open RFIs</h2><div style="font-size:17px;color:#4B5563">{e(oldest_note)}</div></div>
+<table style="width:100%;border-collapse:collapse;font-size:19px">
+<thead><tr style="text-align:left;color:#4B5563;font-size:16px;text-transform:uppercase;letter-spacing:0.04em">
+<th style="padding:8px 10px 8px 0;border-bottom:2px solid #111827;font-weight:600">RFI</th>
+<th style="{th}">Subject / submitted by</th><th style="{th}">Due</th>
+<th style="{th};text-align:right">Days open</th><th style="{th};text-align:right">Days late</th>
+<th style="padding:8px 0 8px 10px;border-bottom:2px solid #111827;font-weight:600">Cost</th></tr></thead>
+<tbody>
+{table_rows}
+</tbody></table>
+</div>
+</main>
+
+<footer style="font-size:15px;color:#4B5563;display:flex;justify-content:space-between">
+<span>Past due = response-required date before {date_short}. Days are calendar days. Avg days to answer = submitted to answered, closed RFIs only. {n_void} void RFIs excluded.</span>
+<span>Source: project RFI log ({len(rfi)} RFIs)</span>
+</footer>
+</div>
+<script>
+// The dashboard is designed at 1920 px wide; shrink it to fit smaller screens.
+(function () {{
+  var d = document.getElementById("dash");
+  function fit() {{ d.style.zoom = Math.min(1, document.documentElement.clientWidth / 1920); }}
+  window.addEventListener("resize", fit); fit();
+}})();
+</script>
+</body>
+</html>
+'''
+(ROOT / "index.html").write_text(page, encoding="utf-8")
+
+# ---------------------------------------------------------------------------
+# Step 10: Print the key numbers so you can check them
 # ---------------------------------------------------------------------------
 print(f"Open: {n_open} ({prio_text}) | past due: {n_past} ({n_past / n_open:.0%}) | 100+ days late: {n_100}")
 print(f"This week: {new_week} new, {answered_week} answered | open last week: {open_last_week} | {delta_text}")
@@ -376,4 +559,4 @@ print(f"Open with cost impact: {n_cost_yes} Yes + {n_cost_tbd} TBD")
 print("\nBy discipline:\n", disc.round(3).to_string())
 print("\nHolders:\n", holders.to_string())
 print("\nOldest open:\n", oldest[["rfi_id", "date_required", "days_open", "days_late", "cost_impact"]].to_string(index=False))
-print("\nWrote outputs/rfi_dashboard.png")
+print("\nWrote outputs/rfi_dashboard.png and index.html")

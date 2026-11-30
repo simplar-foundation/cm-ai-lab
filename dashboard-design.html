@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly RFI Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 44px 48px 36px; background: #F4F6F9; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #111827; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #111827; padding-bottom: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">4-Story Medical Office Building</div>
+<h1 style="margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1">RFI Status — Weekly OAC Meeting</h1>
+</div>
+<div style="text-align: right; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 18px; color: #4B5563; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600">Data as of</div>
+<div style="font-size: 30px; font-weight: 700">Fri, Oct 30, 2026</div>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.05em">Open RFIs</div>
+<div style="font-size: 72px; font-weight: 700; line-height: 1">17</div>
+<div style="font-size: 19px; color: #374151">1 High · 11 Medium · 5 Low</div>
+</div>
+<div style="background: #FFF4EC; border: 2px solid #C2410C; border-radius: 10px; padding: 19px 23px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 600; color: #9A3412; text-transform: uppercase; letter-spacing: 0.05em">Past due</div>
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 72px; font-weight: 700; line-height: 1; color: #C2410C">13</span><span style="font-size: 26px; font-weight: 600; color: #9A3412">76% of open</span></div>
+<div style="font-size: 19px; color: #7C2D12; font-weight: 500">9 are 100+ days late</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.05em">This week · Oct 24–30</div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="font-size: 72px; font-weight: 700; line-height: 1">5</span><span style="font-size: 26px; font-weight: 600; color: #374151">new</span><span style="font-size: 72px; font-weight: 700; line-height: 1; color: #6B7280">1</span><span style="font-size: 26px; font-weight: 600; color: #374151">answered</span></div>
+<div style="font-size: 19px; color: #374151">Open count up 4 from last week</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.05em">Avg days to answer</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 72px; font-weight: 700; line-height: 1">8.4</span><span style="font-size: 26px; font-weight: 600; color: #374151">days</span></div>
+<div style="font-size: 19px; color: #374151">All 221 closed RFIs, to date</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.05em">Open w/ cost impact</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 72px; font-weight: 700; line-height: 1">11</span><span style="font-size: 26px; font-weight: 600; color: #374151">of 17</span></div>
+<div style="font-size: 19px; color: #374151">2 confirmed · 9 TBD</div>
+</div>
+</section>
+
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 24px; min-height: 0">
+
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 18px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Avg days to answer by discipline</h2>
+<div style="font-size: 17px; color: #4B5563">closed RFIs · % answered late</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; position: relative">
+<sc-for list="{{disciplines}}" as="d" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 64px 64px; align-items: center; gap: 12px; font-size: 20px">
+<div style="font-weight: 500">{{d.name}}</div>
+<div style="height: 22px; background: #EEF1F5; border-radius: 4px; position: relative">
+<div style="height: 22px; border-radius: 4px; width: {{d.pct}}; background: {{d.color}}"></div>
+<div style="position: absolute; top: -5px; bottom: -5px; left: 70%; border-left: 2px dashed #111827"></div>
+</div>
+<div style="font-weight: 700; text-align: right">{{d.avg}}</div>
+<div style="color: #4B5563; text-align: right; font-size: 18px">{{d.late}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 22px; font-size: 16px; color: #4B5563; padding-left: 182px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 0; height: 16px; border-left: 2px dashed #111827"></span>Project avg 8.4 days</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{accent}}"></span>Above avg</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #A9B8CC"></span>At or below</span>
+</div>
+</div>
+
+<div style="flex: 1; background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 18px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Who is holding the open RFIs</h2>
+<div style="display: flex; gap: 16px; font-size: 16px; color: #4B5563">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #C2410C"></span>Past due</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #BFD0EA"></span>Not yet due</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px; align-items: center; gap: 12px; font-size: 20px">
+<div style="font-weight: 600">MEP Engineer</div>
+<div style="display: flex; height: 34px; border-radius: 4px; overflow: hidden">
+<div style="width: 75%; background: #C2410C; color: #FFFFFF; font-weight: 700; font-size: 18px; display: flex; align-items: center; padding-left: 10px">12</div>
+<div style="width: 25%; background: #BFD0EA; color: #111827; font-weight: 700; font-size: 18px; display: flex; align-items: center; padding-left: 10px">4</div>
+</div>
+<div style="font-weight: 700; text-align: right">16 open</div>
+<div style="font-weight: 600">Architect</div>
+<div style="display: flex; height: 34px">
+<div style="width: 6.25%; min-width: 34px; background: #C2410C; color: #FFFFFF; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; border-radius: 4px">1</div>
+</div>
+<div style="font-weight: 700; text-align: right">1 open</div>
+</div>
+<div style="margin-top: auto; background: #F4F6F9; border-radius: 8px; padding: 12px 16px; font-size: 18px; color: #374151; line-height: 1.45">
+<strong style="color: #111827">MEP open by trade:</strong> Mechanical 7 (6 past due) · Electrical 4 (4) · Fire Protection 3 (1) · Plumbing 2 (1). Nothing open with Structural, Civil or Owner.
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 10px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-height: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Oldest open RFIs</h2>
+<div style="font-size: 17px; color: #4B5563">8 of 17 · all held by MEP Engineer</div>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 19px">
+<thead>
+<tr style="text-align: left; color: #4B5563; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em">
+<th style="padding: 8px 10px 8px 0; border-bottom: 2px solid #111827; font-weight: 600">RFI</th>
+<th style="padding: 8px 10px; border-bottom: 2px solid #111827; font-weight: 600">Subject / submitted by</th>
+<th style="padding: 8px 10px; border-bottom: 2px solid #111827; font-weight: 600">Due</th>
+<th style="padding: 8px 10px; border-bottom: 2px solid #111827; font-weight: 600; text-align: right">Days open</th>
+<th style="padding: 8px 10px; border-bottom: 2px solid #111827; font-weight: 600; text-align: right">Days late</th>
+<th style="padding: 8px 0 8px 10px; border-bottom: 2px solid #111827; font-weight: 600">Cost</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{oldest}}" as="r" hint-placeholder-count="8">
+<tr>
+<td style="padding: 8px 10px 8px 0; border-bottom: 1px solid #E5E7EB; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 18px; white-space: nowrap">{{r.id}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid #E5E7EB"><div style="font-weight: 600; line-height: 1.2">{{r.subject}}</div><div style="font-size: 15px; line-height: 1.35; color: #4B5563; margin-top: 2px">{{r.disc}} · {{r.sub}}</div></td>
+<td style="padding: 8px 10px; border-bottom: 1px solid #E5E7EB; white-space: nowrap">{{r.due}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid #E5E7EB; text-align: right">{{r.open}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid #E5E7EB; text-align: right; font-weight: 700; color: #C2410C">{{r.late}}</td>
+<td style="padding: 8px 0 8px 10px; border-bottom: 1px solid #E5E7EB">{{r.cost}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</main>
+
+<footer style="font-size: 15px; color: #4B5563; display: flex; justify-content: space-between">
+<span>Past due = response-required date before Oct 30, 2026. Days are calendar days. Avg days to answer = submitted to answered, closed RFIs only. 12 void RFIs excluded.</span>
+<span>Source: project RFI log (250 RFIs)</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1D4ED8","options":["#1D4ED8","#0F766E","#334155","#6D28D9"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#1D4ED8';
+    const avg = 8.4, max = 12;
+    const raw = [
+      ['Fire Protection', 11.3, '68%'], ['Mechanical', 10.7, '73%'], ['Electrical', 9.6, '76%'],
+      ['Plumbing', 9.4, '58%'], ['Architectural', 7.8, '43%'], ['Civil', 6.6, '29%'], ['Structural', 5.2, '40%']
+    ];
+    const disciplines = raw.map(([name, v, late]) => ({
+      name, avg: v.toFixed(1), late, pct: (v / max * 100).toFixed(1) + '%',
+      color: v > avg ? accent : '#A9B8CC'
+    }));
+    const oldest = [
+      { id: 'RFI-079', subject: 'Light fixture type missing in Room 213', disc: 'Electrical', sub: 'BrightLine Electric', bic: 'MEP Engineer', due: 'Apr 2', open: 221, late: 211, cost: 'No' },
+      { id: 'RFI-093', subject: 'RTU-2 curb dimension mismatch', disc: 'Mechanical', sub: 'Summit Mechanical', bic: 'MEP Engineer', due: 'Apr 23', open: 200, late: 190, cost: 'No' },
+      { id: 'RFI-122', subject: 'Smoke damper access at corridor Level 2', disc: 'Mechanical', sub: 'Summit Mechanical', bic: 'MEP Engineer', due: 'May 22', open: 171, late: 161, cost: 'No' },
+      { id: 'RFI-124', subject: 'Fire riser room clearance', disc: 'Fire Protection', sub: 'Sentinel Fire Protection', bic: 'MEP Engineer', due: 'May 20', open: 170, late: 163, cost: 'TBD' },
+      { id: 'RFI-139', subject: 'VAV box access clearance in Room 425', disc: 'Mechanical', sub: 'Summit Mechanical', bic: 'MEP Engineer', due: 'Jun 3', open: 156, late: 149, cost: 'Yes' },
+      { id: 'RFI-145', subject: 'Condensate drain routing at Level 2', disc: 'Mechanical', sub: 'Summit Mechanical', bic: 'MEP Engineer', due: 'Jun 11', open: 148, late: 141, cost: 'No' },
+      { id: 'RFI-155', subject: 'Exhaust fan EF-1 location', disc: 'Mechanical', sub: 'Summit Mechanical', bic: 'MEP Engineer', due: 'Jun 22', open: 137, late: 130, cost: 'TBD' },
+      { id: 'RFI-158', subject: 'Sink rough-in height in Room 336', disc: 'Plumbing', sub: 'ClearFlow Plumbing', bic: 'MEP Engineer', due: 'Jul 2', open: 130, late: 120, cost: 'TBD' }
+    ];
+    return { accent, disciplines, oldest };
+  }
+}
+</script>
+</body>
+</html>

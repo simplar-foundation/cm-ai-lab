@@ -19,9 +19,6 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Settings
 # ---------------------------------------------------------------------------
-# The README says to use the data export date, NOT today's date, for "as of" math.
-EXPORT_DATE = pd.Timestamp("2026-10-30")
-
 ROOT = Path(__file__).parent
 OUT = ROOT / "outputs"
 OUT.mkdir(exist_ok=True)  # create the outputs/ folder if it is not there yet
@@ -34,6 +31,11 @@ rfi = pd.read_csv(
     ROOT / "rfi_log.csv",
     parse_dates=["date_submitted", "date_required", "date_answered"],
 )
+
+# The "as of" date is the LATEST date that appears in the log (the newest date_submitted or
+# date_answered), not today's date. That way the script works for every new export of the log.
+# (For the current export this is 2026-10-30, the same date the README gives.)
+EXPORT_DATE = max(rfi["date_submitted"].max(), rfi["date_answered"].max())
 
 # ---------------------------------------------------------------------------
 # Step 2: Average days to answer
@@ -136,7 +138,7 @@ pd_show["date_required"] = pd_show["date_required"].dt.strftime("%Y-%m-%d")
 
 report = f"""# RFI Analysis: Canyon View Medical Office Building
 
-*Synthetic data. Data exported {EXPORT_DATE:%B %d, %Y}; all "as of" figures use that date.*
+*Synthetic data. Data as of {EXPORT_DATE:%B %d, %Y} (the latest date in the log); all "as of" figures use that date.*
 
 ## Method and judgment calls
 

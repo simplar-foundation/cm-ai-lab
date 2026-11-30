@@ -1,6 +1,6 @@
 # RFI Analysis: Canyon View Medical Office Building
 
-*Synthetic data. Data exported October 30, 2026; all "as of" figures use that date.*
+*Synthetic data. Data as of October 30, 2026 (the latest date in the log); all "as of" figures use that date.*
 
 ## Method and judgment calls
 
